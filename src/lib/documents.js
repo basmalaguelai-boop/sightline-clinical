@@ -121,7 +121,7 @@ export function buildDocuments(encounter) {
     soap.a || "The team is still completing your assessment.",
     "",
     "WHAT WE MEASURED",
-    encounter.labs.length
+    (encounter.labs || []).length
       ? encounter.labs
           .map((lab) => `• ${lab.label}: ${lab.value} ${lab.unit}${lab.flag !== "normal" ? ` (${lab.flag})` : ""}`)
           .join("\n")

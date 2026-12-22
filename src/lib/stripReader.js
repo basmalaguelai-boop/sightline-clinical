@@ -80,7 +80,7 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 /** Geometry of the reading window, as fractions of the strip image width. */
 export const ROI = {
-  background: { x: 0.1, w: 0.1 },
+  background: { x: 0.78, w: 0.1 },
   test: { x: 0.42, w: 0.045 },
   control: { x: 0.6, w: 0.045 },
   y: [0.24, 0.76],
@@ -229,7 +229,7 @@ export function drawSimulatedCartridge(canvas, testIntensity = 0.5) {
     const lw = w * 0.03;
     const g = ctx.createLinearGradient(cx - lw, 0, cx + lw, 0);
     g.addColorStop(0, "rgba(0,0,0,0)");
-    g.addColorStop(0.5, `rgba(${tint},${0.18 + strength * 0.78})`);
+    g.addColorStop(0.5, `rgba(${tint},${0.05 + strength * 0.9})`);
     g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.fillRect(cx - lw, memY + memH * 0.08, lw * 2, memH * 0.84);

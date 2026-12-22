@@ -20,7 +20,7 @@ export default function QueueRow({ encounter }) {
     <Link
       to="/encounter/$encounterId"
       params={{ encounterId: encounter.id }}
-      className="qrow relative flex flex-col gap-2 py-4 pl-5 pr-4 transition-colors hover:bg-[var(--paper)] sm:pl-6 sm:pr-5 lg:grid lg:grid-cols-[minmax(0,1.7fr)_92px_minmax(0,1.5fr)_116px_120px_18px] lg:items-center lg:gap-4"
+      className="qrow relative flex flex-col gap-2 py-4 pl-5 pr-4 transition-colors hover:bg-[var(--paper)] sm:pl-6 sm:pr-5 lg:grid lg:grid-cols-[minmax(0,1.7fr)_92px_minmax(0,1.5fr)_116px_120px_100px] lg:items-center lg:gap-4"
     >
       <span
         aria-hidden="true"

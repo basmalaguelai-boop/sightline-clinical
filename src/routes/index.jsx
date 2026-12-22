@@ -150,7 +150,7 @@ function BedsideBoard() {
             <QueueFilters value={filter} counts={counts} onChange={setFilter} />
           </div>
 
-          <div className="hidden border-y border-[var(--line)] bg-[#FCFBF7] px-5 py-2.5 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1.7fr)_92px_minmax(0,1.5fr)_116px_120px_18px] lg:gap-4">
+          <div className="hidden border-y border-[var(--line)] bg-[#FCFBF7] px-5 py-2.5 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1.7fr)_92px_minmax(0,1.5fr)_116px_120px_100px] lg:gap-4">
             {["Patient", "Bay", "Presenting complaint", "POC labs", "Note", "Seen"].map((h) => (
               <span key={h} className="label-micro text-[#8b8477]">
                 {h}

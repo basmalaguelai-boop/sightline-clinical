@@ -29,7 +29,6 @@ export function redact(text, patient) {
   const name = (patient?.name || "").trim();
   const parts = name.split(/\s+/).filter((p) => p.length > 2);
   const targets = [name, ...parts];
-  if (patient?.mrn) targets.push(patient.mrn);
 
   for (const target of targets) {
     if (!target || target.length < 3) continue;

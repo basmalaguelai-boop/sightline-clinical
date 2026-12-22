@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, ImagePlus, Loader2, Plus, ScanLine, Square, Check } from "lucide-react";
+import { Camera, ImagePlus, Loader2, Plus, ScanLine } from "lucide-react";
 import { toast } from "sonner";
 import LabList from "@/components/encounter/LabList";
 import {
@@ -9,7 +9,6 @@ import {
   getAssay,
   readAssay,
   referenceRange,
-  ROI,
 } from "@/lib/stripReader";
 
 const MODES = [
@@ -97,14 +96,16 @@ export default function StripStudio({ encounter, save }) {
   async function read() {
     setBusy(true);
     setResult(null);
-    await new Promise((r) => setTimeout(r, 280));
+    const started = performance.now();
+    await new Promise((r) => setTimeout(r, 180));
     const found = analyzeStrip(canvasRef.current);
     const next = found ? readAssay(assay, found) : null;
     setMetrics(found);
     setResult(next);
     setBusy(false);
+    const elapsed = ((performance.now() - started) / 1000).toFixed(2);
     if (found && !found.valid) toast.error(found.notes[0] || "Reading not valid");
-    else if (next) toast.success(`${assay.label} read in ${(Math.random() * 0.4 + 0.5).toFixed(1)}s`);
+    else if (next) toast.success(`${assay.label} read in ${elapsed}s`);
   }
 
   function onPhoto(event) {
@@ -171,7 +172,7 @@ export default function StripStudio({ encounter, save }) {
 
         <div className="relative mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
           <canvas ref={canvasRef} width={720} height={260} className="block h-auto w-full" />
-          <video ref={videoRef} playsInline muted className="hidden" />
+          <video ref={videoRef} playsInline muted className="pointer-events-none absolute h-px w-px opacity-0" />
 
           <div className="pointer-events-none absolute inset-0">
             <div
@@ -183,13 +184,13 @@ export default function StripStudio({ encounter, save }) {
               style={{ left: "57.75%", width: "4.5%", top: "24%", height: "52%" }}
             />
             <div
-              className="absolute rounded-sm border border-dashed border-[var(--green)]/50"
-              style={{ left: "5%", width: "10%", top: "24%", height: "52%" }}
+              className="absolute rounded-sm border border-dashed border-[#0e6e5c]/50"
+              style={{ left: "73%", width: "10%", top: "24%", height: "52%" }}
             />
             <span className="label-micro absolute left-[39%] top-[16%] text-[9px] text-[#4b4438]">T</span>
             <span className="label-micro absolute left-[57%] top-[16%] text-[9px] text-[#4b4438]">C</span>
-            <span className="label-micro absolute left-[5%] top-[16%] text-[9px] text-[#4b4438]">ref</span>
-            {busy && <span className="scanline absolute inset-x-0 top-0 h-px bg-[var(--green)]/70" />}
+            <span className="label-micro absolute left-[73%] top-[16%] text-[9px] text-[#4b4438]">ref</span>
+            {busy && <span className="scanline absolute inset-x-0 top-0 h-px bg-[#0e6e5c]/70" />}
           </div>
         </div>
 

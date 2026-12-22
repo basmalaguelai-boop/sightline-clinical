@@ -70,10 +70,21 @@ export function wordsToNumbers(input) {
 }
 
 const CUES = [
-  [/^(subjective|history of present illness|hpi|s)\b[\s:.–-]*/i, "s"],
-  [/^(objective|examination|exam|o)\b[\s:.–-]*/i, "o"],
-  [/^(assessment|impression|diagnosis|a)\b[\s:.–-]*/i, "a"],
-  [/^(plan|management|p)\b[\s:.–-]*/i, "p"],
+  [/^subjective\b[\s:.–-]*/i, "s"],
+  [/^history of present illness\b[\s:.–-]*/i, "s"],
+  [/^history\b[\s:.–-]*/i, "s"],
+  [/^objective\b[\s:.–-]*/i, "o"],
+  [/^examination\b[\s:.–-]*/i, "o"],
+  [/^exam\b[\s:.–-]*/i, "o"],
+  [/^assessment\b[\s:.–-]*/i, "a"],
+  [/^impression\b[\s:.–-]*/i, "a"],
+  [/^diagnosis\b[\s:.–-]*/i, "a"],
+  [/^plan\b[\s:.–-]*/i, "p"],
+  [/^management\b[\s:.–-]*/i, "p"],
+  [/^s\s*[:.–-]\s*/i, "s"],
+  [/^o\s*[:.–-]\s*/i, "o"],
+  [/^a\s*[:.–-]\s*/i, "a"],
+  [/^p\s*[:.–-]\s*/i, "p"],
 ];
 
 const SIGNALS = {

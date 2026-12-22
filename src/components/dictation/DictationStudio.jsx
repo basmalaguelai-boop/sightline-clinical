@@ -138,7 +138,7 @@ export default function DictationStudio({ encounter, save }) {
               recording ? "bg-[var(--red)]" : "bg-[var(--green)]"
             }`}
           >
-            {recording && <span className="absolute inset-0 animate-ping rounded-full bg-[var(--red)]/25" />}
+            {recording && <span className="absolute inset-0 animate-ping rounded-full bg-[#a8231b]/25" />}
             {recording ? <Square className="h-7 w-7" strokeWidth={1.8} /> : <Mic className="h-8 w-8" strokeWidth={1.6} />}
           </button>
           <p className="label-micro mt-4 text-muted-foreground">
@@ -180,6 +180,12 @@ export default function DictationStudio({ encounter, save }) {
             <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} /> Flank pain demo
           </button>
         </div>
+
+        <p className="mt-3 border-t border-[var(--line)] pt-3 text-[10.5px] leading-relaxed text-muted-foreground">
+          Capture runs through one local transcription seam. This build uses the browser's recogniser, which some
+          browsers process off-device; a bundled on-device model drops into the same seam, and the structuring,
+          redaction and paperwork steps below are already fully local.
+        </p>
       </section>
 
       <section className="flex flex-col rounded-2xl border border-[var(--line)] bg-white p-5">

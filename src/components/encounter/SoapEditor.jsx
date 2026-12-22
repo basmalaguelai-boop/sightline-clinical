@@ -11,10 +11,13 @@ const SECTIONS = [
 export default function SoapEditor({ encounter, onSave }) {
   const [draft, setDraft] = useState(encounter.soap || { s: "", o: "", a: "", p: "" });
   const [saved, setSaved] = useState(false);
+  const savedKey = JSON.stringify(encounter.soap || {});
 
+  // Only re-sync when the stored note actually changes, so typing elsewhere
+  // on the page never discards an unsaved edit.
   useEffect(() => {
-    setDraft(encounter.soap || { s: "", o: "", a: "", p: "" });
-  }, [encounter.id, encounter.soap]);
+    setDraft(JSON.parse(savedKey));
+  }, [savedKey]);
 
   const dirty = SECTIONS.some((s) => (draft[s.key] || "") !== (encounter.soap?.[s.key] || ""));
 
