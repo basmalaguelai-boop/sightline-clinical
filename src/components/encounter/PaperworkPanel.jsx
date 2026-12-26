@@ -5,7 +5,7 @@ export default function PaperworkPanel({ encounter, onOpen }) {
   const docs = buildDocuments(encounter);
 
   return (
-    <section className="flex flex-col rounded-2xl border border-[var(--line)] bg-white p-4 shadow-[0_1px_2px_rgba(20,24,27,0.04)]">
+    <section className="flex flex-col rounded-2xl border border-[var(--line)] border-t-[3px] border-t-[var(--amber)] bg-white p-4 shadow-[0_1px_2px_rgba(20,24,27,0.04)]">
       <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--amber-soft)] text-[var(--amber)]">
         <FileStack className="h-[18px] w-[18px]" strokeWidth={1.9} />
       </span>

@@ -35,6 +35,8 @@ const TOOLS = [
     icon: Mic,
     title: "Ambient voice + note",
     body: "Speak the exam. The SOAP note writes itself beside you.",
+    accent: "#0e6e5c",
+    soft: "var(--green-soft)",
   },
   {
     to: "/encounter/$encounterId",
@@ -42,6 +44,8 @@ const TOOLS = [
     icon: Stethoscope,
     title: "Diagnostic support",
     body: "Ranked suggestions, each with the evidence behind it.",
+    accent: "#1f5fa8",
+    soft: "var(--blue-soft)",
   },
   {
     to: "/privacy",
@@ -49,6 +53,8 @@ const TOOLS = [
     icon: ShieldCheck,
     title: "Privacy shield",
     body: "Identifiers stripped before anything leaves the screen.",
+    accent: "#b4600b",
+    soft: "var(--amber-soft)",
   },
 ];
 
@@ -208,10 +214,17 @@ function BedsideBoard() {
               to={tool.to}
               params={tool.needsEncounter ? { encounterId: demoId } : undefined}
               className="rise group rounded-2xl border border-[var(--line)] bg-white p-5 transition-colors hover:border-[#cfc8b8]"
-              style={{ animationDelay: `${120 + i * 60}ms` }}
+              style={{
+                animationDelay: `${120 + i * 60}ms`,
+                borderTopWidth: 3,
+                borderTopColor: tool.accent,
+              }}
             >
               <div className="flex items-center justify-between">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--green-soft)] text-[var(--green)]">
+                <span
+                  className="grid h-9 w-9 place-items-center rounded-xl"
+                  style={{ backgroundColor: tool.soft, color: tool.accent }}
+                >
                   <tool.icon className="h-4 w-4" strokeWidth={1.8} />
                 </span>
                 <ArrowRight className="h-4 w-4 -translate-x-1 text-[#c3bdaf] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" strokeWidth={1.6} />

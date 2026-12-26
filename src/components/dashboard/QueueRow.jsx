@@ -24,12 +24,15 @@ export default function QueueRow({ encounter }) {
     >
       <span
         aria-hidden="true"
-        className="absolute bottom-3 left-0 top-3 w-[3px] rounded-full"
+        className="absolute bottom-2 left-0 top-2 w-1 rounded-full"
         style={{ backgroundColor: ac.bar }}
       />
 
       <div className="flex min-w-0 items-center gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--paper-2)] text-[11px] font-semibold tracking-wide text-[#6b6559]">
+        <span
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border text-[11px] font-semibold tracking-wide"
+          style={{ backgroundColor: `${ac.bar}16`, borderColor: `${ac.bar}3d`, color: ac.bar }}
+        >
           {initials(patient.name)}
         </span>
         <div className="min-w-0">

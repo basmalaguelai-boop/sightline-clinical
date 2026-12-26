@@ -19,10 +19,7 @@ export default function SoapEditor({ encounter, onSave }) {
     setDraft(JSON.parse(savedKey));
   }, [savedKey]);
 
-  const dirty = SECTIONS.some((s) => (draft[s.key] || "") !== (encounter.soap?.[s.key] || ""));
-
   function commit() {
-    if (!dirty) return;
     onSave({ soap: draft });
     setSaved(true);
     setTimeout(() => setSaved(false), 1800);
@@ -58,8 +55,7 @@ export default function SoapEditor({ encounter, onSave }) {
         <button
           type="button"
           onClick={commit}
-          disabled={!dirty}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-4 py-2 text-[12px] font-semibold text-white transition-opacity disabled:opacity-30"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-4 py-2 text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
         >
           <Save className="h-3.5 w-3.5" strokeWidth={2} />
           Save note
