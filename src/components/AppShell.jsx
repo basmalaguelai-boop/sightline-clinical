@@ -30,7 +30,7 @@ export default function AppShell({ children }) {
           <Link to="/" className="flex items-center gap-3">
             <Mark />
             <span className="leading-tight">
-              <span className="serif block text-[19px] font-medium text-[var(--ink)]">Sightline</span>
+              <span className="serif block text-[19px] font-medium text-[var(--ink)]">Scribe Pulse</span>
               <span className="label-micro block text-muted-foreground">Bedside OS</span>
             </span>
           </Link>
@@ -76,7 +76,7 @@ export default function AppShell({ children }) {
           <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-[var(--line)] bg-background/85 px-5 py-3 backdrop-blur lg:hidden">
             <Link to="/" className="flex items-center gap-2.5">
               <Mark />
-              <span className="serif text-[17px] font-medium">Sightline</span>
+              <span className="serif text-[17px] font-medium">Scribe Pulse</span>
             </Link>
             <nav className="flex items-center gap-1">
               {NAV.map((item) => (

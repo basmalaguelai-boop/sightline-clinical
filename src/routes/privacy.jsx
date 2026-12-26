@@ -11,8 +11,8 @@ import { timeAgo } from "@/lib/format";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy shield — Sightline" },
-      { name: "description", content: "How Sightline keeps clinical data on the device, and how to erase it." },
+      { title: "Privacy shield — Scribe Pulse" },
+      { name: "description", content: "How Scribe Pulse keeps clinical data on the device, and how to erase it." },
     ],
   }),
   component: PrivacyPage,
@@ -71,7 +71,7 @@ function PrivacyPage() {
             The chart stays on the cart
           </h1>
           <p className="mt-2 max-w-[58ch] text-[13.5px] leading-relaxed text-[#6b6559]">
-            Sightline is built for the bedside, not for a server. Capture, measurement and paperwork all happen in this
+            Scribe Pulse is built for the bedside, not for a server. Capture, measurement and paperwork all happen in this
             browser tab.
           </p>
         </header>

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sightline — Emergency department" },
+      { title: "Scribe Pulse — Emergency department" },
       {
         name: "description",
         content: "Bedside capture for the ED: ambient SOAP notes, strip colorimetry and paperwork that fills itself.",

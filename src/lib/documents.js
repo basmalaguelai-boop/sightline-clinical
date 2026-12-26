@@ -48,7 +48,7 @@ export function buildDocuments(encounter) {
 
   const discharge = [
     "DISCHARGE SUMMARY",
-    "Sightline Emergency Department",
+    "Scribe Pulse Emergency Department",
     "",
     identity,
     `Encounter      ${today}`,
@@ -77,7 +77,7 @@ export function buildDocuments(encounter) {
 
   const referral = [
     "REFERRAL LETTER",
-    "Sightline Emergency Department",
+    "Scribe Pulse Emergency Department",
     "",
     `To             Medical receiving team`,
     `From           Emergency department, ${bay}`,

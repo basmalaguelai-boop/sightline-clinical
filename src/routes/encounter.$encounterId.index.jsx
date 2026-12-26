@@ -11,7 +11,7 @@ import { suggestDiagnoses } from "@/lib/suggest";
 import { useEncounter } from "@/lib/useEncounter";
 
 export const Route = createFileRoute("/encounter/$encounterId/")({
-  head: () => ({ meta: [{ title: "Bedside workspace — Sightline" }] }),
+  head: () => ({ meta: [{ title: "Bedside workspace — Scribe Pulse" }] }),
   component: WorkspacePage,
 });
 

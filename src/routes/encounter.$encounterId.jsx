@@ -5,7 +5,7 @@ import { useEncounter } from "@/lib/useEncounter";
 
 export const Route = createFileRoute("/encounter/$encounterId")({
   head: () => ({
-    meta: [{ title: "Encounter — Sightline" }],
+    meta: [{ title: "Encounter — Scribe Pulse" }],
   }),
   component: EncounterLayout,
 });
