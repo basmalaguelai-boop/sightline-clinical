@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
 import { Mic, Square, Sparkles, Eraser, Wand2, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import Waveform from "@/components/dictation/Waveform";
@@ -7,7 +6,6 @@ import { createRecognizer, speechAvailable, DEMO_DICTATION, DEMO_DICTATION_ALT }
 import { structureNote } from "@/lib/soap";
 
 export default function DictationStudio({ encounter, save }) {
-  const navigate = useNavigate();
   const [recording, setRecording] = useState(false);
   const [stream, setStream] = useState(null);
   const [interim, setInterim] = useState("");
@@ -17,9 +15,22 @@ export default function DictationStudio({ encounter, save }) {
   const [supported, setSupported] = useState(true);
   const recRef = useRef(null);
   const streamRef = useRef(null);
+  const latest = useRef(transcript);
+  const structured = useRef("");
+
+  useEffect(() => {
+    latest.current = transcript;
+  }, [transcript]);
 
   useEffect(() => {
     setSupported(speechAvailable());
+  }, []);
+
+  // A dictation that arrived without a note (a re-opened encounter) writes its note on open.
+  useEffect(() => {
+    const hasNote = ["s", "o", "a", "p"].some((key) => (encounter.soap?.[key] || "").trim());
+    if (!hasNote && (encounter.transcript || "").trim()) structure(encounter.transcript);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -56,7 +67,13 @@ export default function DictationStudio({ encounter, save }) {
 
     const recognizer = createRecognizer({
       onResult: ({ finalText, interim: live }) => {
-        if (finalText) setTranscript((t) => `${t}${t && !t.endsWith(" ") ? " " : ""}${finalText.trim()} `);
+        if (finalText) {
+          setTranscript((t) => {
+            const next = `${t}${t && !t.endsWith(" ") ? " " : ""}${finalText.trim()} `;
+            latest.current = next;
+            return next;
+          });
+        }
         setInterim(live);
       },
       onError: (code) => {
@@ -67,6 +84,7 @@ export default function DictationStudio({ encounter, save }) {
         setInterim("");
         media?.getTracks().forEach((t) => t.stop());
         setStream(null);
+        autoStructure();
       },
     });
 
@@ -97,34 +115,45 @@ export default function DictationStudio({ encounter, save }) {
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     setStream(null);
+    autoStructure();
   }
 
-  function structure() {
-    if (!transcript.trim()) {
+  function structure(source = transcript) {
+    const text = String(source || "").trim();
+    if (!text) {
       toast.error("Nothing to structure yet.");
       return;
     }
-    const { soap, vitals } = structureNote(transcript);
+    const { soap, vitals } = structureNote(text);
     const captured = Object.values(soap).filter(Boolean).length;
+    structured.current = text;
     save({
-      transcript: transcript.trim(),
+      transcript: text,
       soap,
       vitals: { ...(encounter.vitals || {}), ...vitals },
       status: encounter.status === "awaiting" ? "drafting" : encounter.status,
     });
-    toast.success(`Structured into ${captured} SOAP sections`);
-    navigate({ to: "/encounter/$encounterId", params: { encounterId: encounter.id } });
+    toast.success(`SOAP note generated — ${captured} of 4 sections filled`);
+  }
+
+  /** The note writes itself the moment dictation ends, unless this text was already structured. */
+  function autoStructure() {
+    const text = latest.current.trim();
+    if (!text || text === structured.current) return;
+    structure(text);
   }
 
   const clock = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+    <div className="space-y-4">
       <section className="rounded-2xl border border-[var(--line)] bg-white p-5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-[14px] font-semibold text-[var(--ink)]">Ambient capture</h2>
-            <p className="mt-0.5 text-[12px] text-muted-foreground">Speak the exam as you would to a colleague.</p>
+            <p className="mt-0.5 text-[12px] text-muted-foreground">
+              Speak the exam as you would to a colleague. The note fills itself.
+            </p>
           </div>
           <span className="num text-[12px] text-[#6b6559]">{clock}</span>
         </div>
@@ -206,7 +235,7 @@ export default function DictationStudio({ encounter, save }) {
             setTranscript(e.target.value);
           }}
           placeholder="The transcript appears here as you speak. You can edit it before structuring."
-          className="mt-3 min-h-[240px] flex-1 resize-none rounded-xl bg-[var(--paper)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--ink)] outline-none placeholder:text-[#b7b1a3] focus:ring-1 focus:ring-[var(--green)]"
+          className="mt-3 min-h-[200px] flex-1 resize-none rounded-xl bg-[var(--paper)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--ink)] outline-none placeholder:text-[#b7b1a3] focus:ring-1 focus:ring-[var(--green)]"
         />
         <div className="mt-4 flex items-center justify-between gap-3">
           <span className="num text-[11px] text-muted-foreground">
@@ -217,7 +246,7 @@ export default function DictationStudio({ encounter, save }) {
             onClick={structure}
             className="inline-flex items-center gap-2 rounded-full bg-[var(--green)] px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#0b5b4c]"
           >
-            <Wand2 className="h-4 w-4" strokeWidth={1.9} /> Structure into SOAP
+            <Wand2 className="h-4 w-4" strokeWidth={1.9} /> Generate SOAP note
           </button>
         </div>
       </section>

@@ -1,7 +1,6 @@
-import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import AppShell from "@/components/AppShell";
 import PatientBanner from "@/components/encounter/PatientBanner";
-import StepNav from "@/components/encounter/StepNav";
 import { useEncounter } from "@/lib/useEncounter";
 
 export const Route = createFileRoute("/encounter/$encounterId")({
@@ -11,17 +10,9 @@ export const Route = createFileRoute("/encounter/$encounterId")({
   component: EncounterLayout,
 });
 
-function activeStep(pathname) {
-  if (pathname.endsWith("/dictation")) return "dictation";
-  if (pathname.endsWith("/strip")) return "strip";
-  if (pathname.endsWith("/documents")) return "documents";
-  return "";
-}
-
 function EncounterLayout() {
   const { encounterId } = Route.useParams();
   const { encounter, loading, save } = useEncounter(encounterId);
-  const pathname = useLocation().pathname;
 
   if (loading) {
     return (
@@ -58,9 +49,6 @@ function EncounterLayout() {
     <AppShell>
       <div className="mx-auto max-w-[1120px]">
         <PatientBanner encounter={encounter} onMarkReady={() => save({ status: "ready" })} />
-        <div className="mt-3">
-          <StepNav encounterId={encounter.id} active={activeStep(pathname)} />
-        </div>
         <div className="mt-3">
           <Outlet />
         </div>

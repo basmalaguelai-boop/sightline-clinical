@@ -36,7 +36,7 @@ export default function NewEncounterDialog() {
     });
     setOpen(false);
     setForm({ name: "", mrn: "", dob: "", ward: "Majors", bed: "", acuity: "3", complaint: "" });
-    navigate({ to: "/encounter/$encounterId/dictation", params: { encounterId: encounter.id } });
+    navigate({ to: "/encounter/$encounterId", params: { encounterId: encounter.id } });
   }
 
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Mic, ScanLine, FileStack, Lock } from "lucide-react";
+import { ArrowRight, Mic, Stethoscope, ShieldCheck, FileStack, Lock } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import StatStrip from "@/components/dashboard/StatStrip";
 import QueueFilters from "@/components/dashboard/QueueFilters";
@@ -30,22 +30,25 @@ const SORTS = [
 
 const TOOLS = [
   {
-    to: "/encounter/$encounterId/dictation",
+    to: "/encounter/$encounterId",
+    needsEncounter: true,
     icon: Mic,
-    title: "Ambient voice",
-    body: "Speak the exam. It lands as a structured SOAP note.",
+    title: "Ambient voice + note",
+    body: "Speak the exam. The SOAP note writes itself beside you.",
   },
   {
-    to: "/encounter/$encounterId/strip",
-    icon: ScanLine,
-    title: "Strip reader",
-    body: "Camera reads line intensity. Results in seconds.",
+    to: "/encounter/$encounterId",
+    needsEncounter: true,
+    icon: Stethoscope,
+    title: "Diagnostic support",
+    body: "Ranked suggestions, each with the evidence behind it.",
   },
   {
-    to: "/encounter/$encounterId/documents",
-    icon: FileStack,
-    title: "Zero-click forms",
-    body: "Discharge, referral and instructions, already filled.",
+    to: "/privacy",
+    needsEncounter: false,
+    icon: ShieldCheck,
+    title: "Privacy shield",
+    body: "Identifiers stripped before anything leaves the screen.",
   },
 ];
 
@@ -203,7 +206,7 @@ function BedsideBoard() {
             <Link
               key={tool.title}
               to={tool.to}
-              params={{ encounterId: demoId }}
+              params={tool.needsEncounter ? { encounterId: demoId } : undefined}
               className="rise group rounded-2xl border border-[var(--line)] bg-white p-5 transition-colors hover:border-[#cfc8b8]"
               style={{ animationDelay: `${120 + i * 60}ms` }}
             >
