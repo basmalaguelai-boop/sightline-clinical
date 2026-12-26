@@ -150,9 +150,6 @@ export default function DictationStudio({ encounter, save }) {
     <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[var(--line)] border-t-[3px] border-t-[var(--green)] bg-white shadow-[0_1px_2px_rgba(20,24,27,0.04)]">
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="grid h-[22px] w-[22px] place-items-center rounded-[7px] bg-[var(--green)] text-[#fcfaf8]">
-            <Mic className="h-3 w-3" strokeWidth={2} />
-          </span>
           <h2 className="text-[13.5px] font-semibold tracking-tight text-[var(--ink)]">Capture</h2>
         </div>
         <span className="num text-[11px] text-[#6b6559]">{clock}</span>
