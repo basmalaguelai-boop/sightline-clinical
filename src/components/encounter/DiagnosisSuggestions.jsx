@@ -1,7 +1,7 @@
 import { Sparkles, ShieldCheck, Info } from "lucide-react";
 import SuggestionRow from "@/components/encounter/SuggestionRow";
 
-export default function DiagnosisSuggestions({ encounter, items, onGenerate }) {
+export default function DiagnosisSuggestions({ encounter, items, onGenerate, wide = false }) {
   const hasMaterial = Boolean(
     encounter.transcript?.trim() ||
       encounter.soap?.a?.trim() ||
@@ -14,39 +14,39 @@ export default function DiagnosisSuggestions({ encounter, items, onGenerate }) {
       <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-[var(--green)]" strokeWidth={1.9} />
-          <h2 className="text-[13.5px] font-semibold text-[var(--ink)]">Suggestions</h2>
+          <h2 className="text-[13.5px] font-semibold text-[var(--ink)]">Diagnostic suggestions</h2>
         </div>
         <span className="rounded-full bg-[var(--paper-2)] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-[#6b6559]">
-          Suggestion only
+          Decision support only
         </span>
       </div>
 
-      <div className="p-4">
+      <div className={wide ? "p-4" : "p-4"}>
         {items === null ? (
-          <>
-            <p className="text-[11.5px] leading-relaxed text-[#6b6559]">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[62ch] text-[11.5px] leading-relaxed text-[#6b6559]">
               Ranks the possible diagnoses from what the patient reports, the vitals and any strip or scan read.
-              Decision support only — the diagnosis stays with you.
+              The diagnosis stays with you.
             </p>
-            <button
-              type="button"
-              onClick={onGenerate}
-              disabled={!hasMaterial}
-              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--green)] px-3.5 py-2.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#0b5b4c] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.9} /> Generate suggestions
-            </button>
-            <p className="mt-2 text-[10.5px] leading-relaxed text-muted-foreground">
-              {hasMaterial
-                ? "Or read a strip first — the result is folded in automatically."
-                : "Dictate the encounter or read a strip first."}
-            </p>
-          </>
+            <div className="shrink-0">
+              <button
+                type="button"
+                onClick={onGenerate}
+                disabled={!hasMaterial}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--green)] px-4 py-2.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#0b5b4c] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Sparkles className="h-3.5 w-3.5" strokeWidth={1.9} /> Generate suggestions
+              </button>
+              <p className="mt-1.5 text-center text-[10px] leading-relaxed text-muted-foreground">
+                {hasMaterial ? "A strip read is folded in automatically." : "Dictate the encounter first."}
+              </p>
+            </div>
+          </div>
         ) : items.length ? (
           <>
-            <div className="space-y-2">
+            <div className={wide ? "grid gap-3 md:grid-cols-2" : "space-y-2"}>
               {items.map((item, i) => (
-                <SuggestionRow key={item.name} item={item} rank={i + 1} />
+                <SuggestionRow key={item.name} item={item} rank={i + 1} wide={wide} />
               ))}
             </div>
             <p className="mt-3 flex items-start gap-1.5 border-t border-[var(--line)] pt-2.5 text-[10.5px] leading-relaxed text-muted-foreground">

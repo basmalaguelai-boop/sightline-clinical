@@ -28,22 +28,26 @@ function WorkspacePage() {
 
   return (
     <>
-      <div className="grid gap-3 xl:h-[calc(100dvh-17.5rem)] xl:min-h-[440px] xl:grid-cols-[290px_minmax(0,1fr)_minmax(0,1.08fr)]">
+      <div className="grid gap-3 xl:h-[calc(100dvh-23rem)] xl:min-h-[420px] xl:grid-cols-[286px_minmax(0,1fr)_minmax(0,1.04fr)]">
         <DictationStudio encounter={encounter} save={save} />
 
         <GeneratedNote encounter={encounter} save={save} />
 
         <div className="flex min-h-0 flex-col gap-3">
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
+          <div className="min-h-0 flex-1 overflow-y-auto pr-1">
             <StripStudio encounter={encounter} save={save} onReadingAdded={() => setSuggested(true)} />
-            <DiagnosisSuggestions
-              encounter={encounter}
-              items={items}
-              onGenerate={() => setSuggested(true)}
-            />
           </div>
           <PaperworkPanel encounter={encounter} onOpen={() => setDocsOpen(true)} />
         </div>
+      </div>
+
+      <div className="mt-3">
+        <DiagnosisSuggestions
+          wide
+          encounter={encounter}
+          items={items}
+          onGenerate={() => setSuggested(true)}
+        />
       </div>
 
       <Dialog open={docsOpen} onOpenChange={setDocsOpen}>

@@ -186,24 +186,18 @@ export default function StripStudio({ encounter, save, onReadingAdded }) {
           <canvas ref={canvasRef} width={720} height={260} className="block h-auto w-full" />
           <video ref={videoRef} playsInline muted className="pointer-events-none absolute h-px w-px opacity-0" />
 
-          <div className="pointer-events-none absolute inset-0">
-            <div
-              className="absolute rounded-sm border border-dashed border-white/80"
-              style={{ left: "39.75%", width: "4.5%", top: "24%", height: "52%" }}
-            />
-            <div
-              className="absolute rounded-sm border border-dashed border-white/80"
-              style={{ left: "57.75%", width: "4.5%", top: "24%", height: "52%" }}
-            />
-            <div
-              className="absolute rounded-sm border border-dashed border-[#0e6e5c]/50"
-              style={{ left: "73%", width: "10%", top: "24%", height: "52%" }}
-            />
-            <span className="label-micro absolute left-[39%] top-[16%] text-[9px] text-[#4b4438]">T</span>
-            <span className="label-micro absolute left-[57%] top-[16%] text-[9px] text-[#4b4438]">C</span>
-            <span className="label-micro absolute left-[73%] top-[16%] text-[9px] text-[#4b4438]">ref</span>
-            {busy && <span className="scanline absolute inset-x-0 top-0 h-px bg-[#0e6e5c]/70" />}
-          </div>
+          {busy && (
+            <span className="scanline pointer-events-none absolute inset-x-0 top-0 h-px bg-[#0e6e5c]/70" />
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="num text-[10px] text-muted-foreground">
+            {metrics
+              ? `T ${(metrics.testIntensity * 100).toFixed(0)}% · C ${(metrics.controlIntensity * 100).toFixed(0)}%`
+              : "Align the strip in the window"}
+          </span>
+          <span className="text-[10px] text-muted-foreground">{assay.short}</span>
         </div>
 
         {mode === "simulated" && (
@@ -241,22 +235,15 @@ export default function StripStudio({ encounter, save, onReadingAdded }) {
           <p className="text-[11px] text-[var(--amber)]">Waiting for the camera…</p>
         )}
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={read}
-            disabled={busy}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-2 text-[12px] font-semibold text-white disabled:opacity-60"
-          >
-            {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ScanLine className="h-3.5 w-3.5" strokeWidth={1.9} />}
-            {busy ? "Reading…" : "Read strip"}
-          </button>
-          <span className="num shrink-0 text-[10px] text-muted-foreground">
-            {metrics
-              ? `T ${(metrics.testIntensity * 100).toFixed(0)}% · C ${(metrics.controlIntensity * 100).toFixed(0)}%`
-              : "Align the strip"}
-          </span>
-        </div>
+        <button
+          type="button"
+          onClick={read}
+          disabled={busy}
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-2 text-[12px] font-semibold text-white transition-opacity disabled:opacity-60"
+        >
+          {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ScanLine className="h-3.5 w-3.5" strokeWidth={1.9} />}
+          {busy ? "Reading…" : "Read strip"}
+        </button>
 
         <div className="flex flex-wrap gap-1">
           {ASSAYS.map((item) => (
@@ -323,23 +310,25 @@ export default function StripStudio({ encounter, save, onReadingAdded }) {
             </button>
           </div>
         ) : (
-          <p className="rounded-xl border border-dashed border-[var(--line)] px-3 py-4 text-center text-[11px] leading-relaxed text-muted-foreground">
-            No reading yet — place the strip in the guide and press read.
+          <p className="rounded-xl border border-dashed border-[var(--line)] px-3 py-3 text-center text-[11px] text-muted-foreground">
+            No reading yet.
           </p>
         )}
 
-        <div className="border-t border-[var(--line)] pt-2.5">
-          <div className="flex items-center justify-between">
-            <span className="label-micro text-muted-foreground">On this note</span>
-            <span className="num text-[10px] text-muted-foreground">{labs.length}</span>
+        {labs.length > 0 && (
+          <div className="border-t border-[var(--line)] pt-2.5">
+            <div className="flex items-center justify-between">
+              <span className="label-micro text-muted-foreground">On this note</span>
+              <span className="num text-[10px] text-muted-foreground">{labs.length}</span>
+            </div>
+            <div className="mt-1">
+              <LabList
+                labs={labs}
+                onRemove={(id) => save({ labs: labs.filter((l) => l.id !== id) })}
+              />
+            </div>
           </div>
-          <div className="mt-1">
-            <LabList
-              labs={labs}
-              onRemove={(id) => save({ labs: labs.filter((l) => l.id !== id) })}
-            />
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

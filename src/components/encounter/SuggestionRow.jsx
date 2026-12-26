@@ -4,14 +4,20 @@ const TONE = {
   "Weak support": "bg-[var(--paper-2)] text-[#6b6559]",
 };
 
-export default function SuggestionRow({ item, rank }) {
+export default function SuggestionRow({ item, rank, wide = false }) {
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3">
+    <div
+      className={`rounded-xl border border-[var(--line)] bg-[var(--paper)] ${
+        wide ? "p-3.5" : "p-3"
+      }`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 items-start gap-2">
           <span className="num mt-0.5 text-[10.5px] text-[#b7b1a3]">{String(rank).padStart(2, "0")}</span>
           <div className="min-w-0">
-            <h3 className="text-[12.5px] font-semibold leading-snug text-[var(--ink)]">{item.name}</h3>
+            <h3 className={`font-semibold leading-snug text-[var(--ink)] ${wide ? "text-[13.5px]" : "text-[12.5px]"}`}>
+              {item.name}
+            </h3>
             {item.cannotMiss && (
               <span className="mt-1 inline-flex rounded-full bg-[var(--red-soft)] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[var(--red)]">
                 Cannot-miss
@@ -31,11 +37,11 @@ export default function SuggestionRow({ item, rank }) {
         />
       </div>
 
-      <ul className="mt-2 space-y-0.5">
+      <ul className={`mt-2 ${wide ? "grid gap-x-4 gap-y-0.5 sm:grid-cols-2" : "space-y-0.5"}`}>
         {item.evidence.map((finding, i) => (
           <li
             key={`${finding}-${i}`}
-            className="flex items-start gap-1.5 text-[11px] leading-relaxed text-[#5b564c]"
+            className={`flex items-start gap-1.5 leading-relaxed text-[#5b564c] ${wide ? "text-[11.5px]" : "text-[11px]"}`}
           >
             <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[var(--green)]" />
             {finding}
