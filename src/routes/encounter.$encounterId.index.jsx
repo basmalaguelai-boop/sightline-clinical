@@ -28,17 +28,15 @@ function WorkspacePage() {
 
   return (
     <>
-      <div className="grid gap-3 xl:h-[calc(100dvh-23rem)] xl:min-h-[420px] xl:grid-cols-[286px_minmax(0,1fr)_minmax(0,1.04fr)]">
+      <div className="grid gap-3 xl:h-[calc(100dvh-16rem)] xl:min-h-[520px] xl:grid-cols-[298px_minmax(0,1fr)]">
         <DictationStudio encounter={encounter} save={save} />
 
         <GeneratedNote encounter={encounter} save={save} />
+      </div>
 
-        <div className="flex min-h-0 flex-col gap-3">
-          <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-            <StripStudio encounter={encounter} save={save} onReadingAdded={() => setSuggested(true)} />
-          </div>
-          <PaperworkPanel encounter={encounter} onOpen={() => setDocsOpen(true)} />
-        </div>
+      <div className="mt-3 grid gap-3 xl:grid-cols-[minmax(0,1fr)_278px]">
+        <StripStudio encounter={encounter} save={save} onReadingAdded={() => setSuggested(true)} />
+        <PaperworkPanel encounter={encounter} onOpen={() => setDocsOpen(true)} />
       </div>
 
       <div className="mt-3">

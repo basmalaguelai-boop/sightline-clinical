@@ -5,22 +5,21 @@ export default function PaperworkPanel({ encounter, onOpen }) {
   const docs = buildDocuments(encounter);
 
   return (
-    <section className="flex shrink-0 items-center gap-3 rounded-2xl border border-[var(--line)] bg-white px-4 py-3">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--green-soft)] text-[var(--green)]">
-        <FileStack className="h-4 w-4" strokeWidth={1.9} />
+    <section className="flex flex-col rounded-2xl border border-[var(--line)] bg-white p-4 shadow-[0_1px_2px_rgba(20,24,27,0.04)]">
+      <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--amber-soft)] text-[var(--amber)]">
+        <FileStack className="h-[18px] w-[18px]" strokeWidth={1.9} />
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-[12.5px] font-semibold text-[var(--ink)]">Discharge paperwork</p>
-        <p className="truncate text-[11px] text-muted-foreground">
-          {docs.length} documents ready from this note
-        </p>
-      </div>
+      <h2 className="mt-3 text-[13.5px] font-semibold tracking-tight text-[var(--ink)]">Discharge paperwork</h2>
+      <p className="mt-1 text-[11.5px] leading-relaxed text-[#6b6559]">
+        <span className="num font-semibold text-[var(--ink)]">{docs.length}</span> documents generated from this
+        note. Names and IDs are masked on export.
+      </p>
       <button
         type="button"
         onClick={onOpen}
-        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--ink)] px-3 py-1.5 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90"
+        className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-3.5 py-2 text-[12px] font-semibold text-white transition-opacity hover:opacity-90 xl:mt-auto"
       >
-        Open <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+        Open documents <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
       </button>
     </section>
   );
