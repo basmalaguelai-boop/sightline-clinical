@@ -47,7 +47,7 @@ function EncounterLayout() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-[1120px]">
+      <div>
         <PatientBanner encounter={encounter} onMarkReady={() => save({ status: "ready" })} />
         <div className="mt-3">
           <Outlet />

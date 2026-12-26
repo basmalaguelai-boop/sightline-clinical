@@ -10,7 +10,7 @@ export default function PatientBanner({ encounter, onMarkReady }) {
   const color = ACUITY_COLOR[encounter.acuity] || ACUITY_COLOR[3];
 
   return (
-    <div className="rounded-[22px] border border-[var(--line)] bg-white p-5 sm:p-6">
+    <div className="rounded-[22px] border border-[var(--line)] bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-4">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[var(--line)] bg-[var(--paper-2)] text-[13px] font-semibold text-[#6b6559]">
@@ -23,7 +23,7 @@ export default function PatientBanner({ encounter, onMarkReady }) {
             >
               <ChevronLeft className="h-3 w-3" /> Bay list
             </Link>
-            <h1 className="serif truncate text-[26px] leading-tight text-[var(--ink)]">{p.name || "Unnamed patient"}</h1>
+            <h1 className="serif truncate text-[22px] leading-tight text-[var(--ink)]">{p.name || "Unnamed patient"}</h1>
             <div className="num mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-[#6b6559]">
               <span>{p.age ? `${p.age}${p.sex || ""}` : "Age not recorded"}</span>
               <span className="text-[#c9c2b2]">/</span>
@@ -62,7 +62,7 @@ export default function PatientBanner({ encounter, onMarkReady }) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--line)] pt-4">
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--line)] pt-3">
         <span className="rounded-full bg-[var(--paper-2)] px-2.5 py-1 text-[11.5px] text-[#5b564c]">
           {encounter.complaint || "No complaint recorded"}
         </span>

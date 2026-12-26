@@ -12,7 +12,7 @@ import {
 } from "@/lib/stripReader";
 
 const MODES = [
-  { key: "simulated", label: "Simulated cartridge", icon: ScanLine },
+  { key: "simulated", label: "Cartridge", icon: ScanLine },
   { key: "camera", label: "Camera", icon: Camera },
   { key: "upload", label: "Photo", icon: ImagePlus },
 ];
@@ -24,7 +24,7 @@ const FLAG_STYLE = {
   normal: "bg-[var(--green-soft)] text-[var(--green)]",
 };
 
-export default function StripStudio({ encounter, save }) {
+export default function StripStudio({ encounter, save, onReadingAdded }) {
   const [assayKey, setAssayKey] = useState("hemoglobin");
   const [mode, setMode] = useState("simulated");
   const [intensity, setIntensity] = useState(0.55);
@@ -146,31 +146,43 @@ export default function StripStudio({ encounter, save }) {
     });
     setResult(null);
     setMetrics(null);
-    toast.success(`${assay.label} ${result.value} ${assay.unit} added`);
+    toast.success(`${assay.label} ${result.value} ${assay.unit} added to the note`);
+    onReadingAdded?.();
   }
 
   const confidence = result ? Math.round(result.confidence * 100) : 0;
+  const labs = encounter.labs || [];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-      <section className="rounded-2xl border border-[var(--line)] bg-white p-5">
-        <div className="flex flex-wrap items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper)] p-1">
+    <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span className="grid h-5 w-5 place-items-center rounded-md bg-[var(--green-soft)] text-[10px] font-semibold text-[var(--green)]">
+            3
+          </span>
+          <h2 className="text-[13.5px] font-semibold text-[var(--ink)]">Read a scan</h2>
+        </div>
+        <span className="label-micro text-muted-foreground">On device</span>
+      </div>
+
+      <div className="space-y-3 p-4">
+        <div className="flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper)] p-1">
           {MODES.map((item) => (
             <button
               key={item.key}
               type="button"
               onClick={() => setMode(item.key)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-colors ${
+              className={`inline-flex flex-1 items-center justify-center gap-1 rounded-full px-2 py-1.5 text-[11px] font-medium transition-colors ${
                 mode === item.key ? "bg-white text-[var(--ink)] shadow-sm" : "text-[#7a7365]"
               }`}
             >
-              <item.icon className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <item.icon className="h-3 w-3" strokeWidth={1.8} />
               {item.label}
             </button>
           ))}
         </div>
 
-        <div className="relative mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
+        <div className="relative overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
           <canvas ref={canvasRef} width={720} height={260} className="block h-auto w-full" />
           <video ref={videoRef} playsInline muted className="pointer-events-none absolute h-px w-px opacity-0" />
 
@@ -195,10 +207,10 @@ export default function StripStudio({ encounter, save }) {
         </div>
 
         {mode === "simulated" && (
-          <div className="mt-4">
+          <div>
             <div className="flex items-center justify-between">
               <span className="label-micro text-muted-foreground">Test line strength</span>
-              <span className="num text-[11px] text-[#6b6559]">{Math.round(intensity * 100)}%</span>
+              <span className="num text-[10.5px] text-[#6b6559]">{Math.round(intensity * 100)}%</span>
             </div>
             <input
               type="range"
@@ -207,22 +219,18 @@ export default function StripStudio({ encounter, save }) {
               step="0.01"
               value={intensity}
               onChange={(e) => setIntensity(Number(e.target.value))}
-              className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--paper-2)] accent-[var(--green)]"
+              className="mt-1.5 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--paper-2)] accent-[var(--green)]"
             />
-            <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-              The cartridge is drawn pixel by pixel, then measured with the same colorimetry used on a real strip —
-              control-line normalised, background subtracted.
-            </p>
           </div>
         )}
 
         {mode === "upload" && (
-          <div className="mt-4">
+          <div>
             <input ref={fileRef} type="file" accept="image/*" onChange={onPhoto} className="hidden" />
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-[11.5px] font-medium text-[#5b564c] hover:border-[var(--green)]"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-[11.5px] font-medium text-[#5b564c] hover:border-[var(--green)]"
             >
               <ImagePlus className="h-3.5 w-3.5" /> Choose a photo of the strip
             </button>
@@ -230,27 +238,27 @@ export default function StripStudio({ encounter, save }) {
         )}
 
         {mode === "camera" && !stream && (
-          <p className="mt-3 text-[11.5px] text-[var(--amber)]">Waiting for the camera…</p>
+          <p className="text-[11px] text-[var(--amber)]">Waiting for the camera…</p>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={read}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-4 py-2.5 text-[12.5px] font-semibold text-white disabled:opacity-60"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-2 text-[12px] font-semibold text-white disabled:opacity-60"
           >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanLine className="h-4 w-4" strokeWidth={1.9} />}
+            {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ScanLine className="h-3.5 w-3.5" strokeWidth={1.9} />}
             {busy ? "Reading…" : "Read strip"}
           </button>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="num shrink-0 text-[10px] text-muted-foreground">
             {metrics
-              ? `test ${(metrics.testIntensity * 100).toFixed(0)}% · control ${(metrics.controlIntensity * 100).toFixed(0)}%`
-              : "Align the strip inside the guide"}
+              ? `T ${(metrics.testIntensity * 100).toFixed(0)}% · C ${(metrics.controlIntensity * 100).toFixed(0)}%`
+              : "Align the strip"}
           </span>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1">
           {ASSAYS.map((item) => (
             <button
               key={item.key}
@@ -260,7 +268,7 @@ export default function StripStudio({ encounter, save }) {
                 setResult(null);
                 setMetrics(null);
               }}
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              className={`rounded-full border px-2 py-0.5 text-[10.5px] font-medium transition-colors ${
                 assayKey === item.key
                   ? "border-[var(--green)] bg-[var(--green-soft)] text-[var(--green)]"
                   : "border-[var(--line)] text-[#7a7365] hover:border-[#cfc8b8]"
@@ -270,88 +278,69 @@ export default function StripStudio({ encounter, save }) {
             </button>
           ))}
         </div>
-      </section>
 
-      <div className="space-y-4">
-        <section className="rounded-2xl border border-[var(--line)] bg-white p-5">
-          <div className="flex items-start justify-between">
-            <div>
-              <h2 className="text-[14px] font-semibold text-[var(--ink)]">{assay.label}</h2>
-              <p className="mt-0.5 text-[11.5px] text-muted-foreground">
-                {assay.note} · ref {referenceRange(assay)}
-              </p>
-            </div>
-            {result && (
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${FLAG_STYLE[result.flag]}`}>
+        {result ? (
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="label-micro truncate text-muted-foreground">{assay.label}</p>
+                <p className="serif mt-0.5 leading-none">
+                  <span className="text-[32px] text-[var(--ink)]">{result.value}</span>
+                  <span className="ml-1 text-[11px] text-muted-foreground">{assay.unit}</span>
+                </p>
+                <p className="num mt-0.5 text-[10px] text-muted-foreground">ref {referenceRange(assay)}</p>
+              </div>
+              <span
+                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${FLAG_STYLE[result.flag]}`}
+              >
                 {result.flag}
               </span>
-            )}
-          </div>
-
-          {result ? (
-            <>
-              <div className="mt-4 flex items-end gap-2">
-                <span className="serif text-[46px] leading-none text-[var(--ink)]">{result.value}</span>
-                <span className="mb-1.5 text-[12px] text-muted-foreground">{assay.unit}</span>
-              </div>
-              <div className="mt-4 space-y-2">
-                <div>
-                  <div className="flex justify-between text-[10.5px] text-muted-foreground">
-                    <span>Confidence</span>
-                    <span className="num">{confidence}%</span>
-                  </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--paper-2)]">
-                    <div className="h-full rounded-full bg-[var(--green)]" style={{ width: `${confidence}%` }} />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between text-[10.5px] text-muted-foreground">
-                    <span>Signal ratio</span>
-                    <span className="num">{result.ratio.toFixed(2)}</span>
-                  </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--paper-2)]">
-                    <div className="h-full rounded-full bg-[var(--amber)]" style={{ width: `${result.ratio * 100}%` }} />
-                  </div>
-                </div>
-              </div>
-              {metrics?.notes?.length > 0 && (
-                <ul className="mt-3 space-y-1">
-                  {metrics.notes.map((note) => (
-                    <li key={note} className="text-[11px] leading-relaxed text-[var(--amber)]">
-                      {note}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <button
-                type="button"
-                onClick={addToNote}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--green)] px-4 py-2.5 text-[12.5px] font-semibold text-white"
-              >
-                <Plus className="h-4 w-4" strokeWidth={2.2} /> Add to note
-              </button>
-            </>
-          ) : (
-            <div className="mt-6 grid place-items-center gap-2 rounded-xl border border-dashed border-[var(--line)] px-4 py-8 text-center">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--paper-2)] text-[#a8a294]">
-                <ScanLine className="h-4 w-4" strokeWidth={1.6} />
-              </span>
-              <p className="text-[12.5px] font-medium text-[var(--ink)]">No reading yet</p>
-              <p className="max-w-[30ch] text-[11.5px] leading-relaxed text-muted-foreground">
-                Place the strip in the frame and press read. Values are calculated from pixel intensity.
-              </p>
             </div>
-          )}
-        </section>
 
-        <section className="rounded-2xl border border-[var(--line)] bg-white p-5">
-          <h2 className="mb-1 text-[14px] font-semibold text-[var(--ink)]">On this note</h2>
-          <LabList
-            labs={encounter.labs || []}
-            onRemove={(id) => save({ labs: (encounter.labs || []).filter((l) => l.id !== id) })}
-          />
-        </section>
+            <div className="mt-2.5 flex items-center gap-2">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--paper-2)]">
+                <div className="h-full rounded-full bg-[var(--green)]" style={{ width: `${confidence}%` }} />
+              </div>
+              <span className="num text-[10px] text-muted-foreground">{confidence}% conf</span>
+            </div>
+
+            {metrics?.notes?.length > 0 && (
+              <ul className="mt-2 space-y-0.5">
+                {metrics.notes.map((note) => (
+                  <li key={note} className="text-[10.5px] leading-relaxed text-[var(--amber)]">
+                    {note}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <button
+              type="button"
+              onClick={addToNote}
+              className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--green)] px-3 py-2 text-[11.5px] font-semibold text-white"
+            >
+              <Plus className="h-3.5 w-3.5" strokeWidth={2.2} /> Add to note
+            </button>
+          </div>
+        ) : (
+          <p className="rounded-xl border border-dashed border-[var(--line)] px-3 py-4 text-center text-[11px] leading-relaxed text-muted-foreground">
+            No reading yet — place the strip in the guide and press read.
+          </p>
+        )}
+
+        <div className="border-t border-[var(--line)] pt-2.5">
+          <div className="flex items-center justify-between">
+            <span className="label-micro text-muted-foreground">On this note</span>
+            <span className="num text-[10px] text-muted-foreground">{labs.length}</span>
+          </div>
+          <div className="mt-1">
+            <LabList
+              labs={labs}
+              onRemove={(id) => save({ labs: labs.filter((l) => l.id !== id) })}
+            />
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

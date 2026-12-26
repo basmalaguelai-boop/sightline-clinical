@@ -144,112 +144,111 @@ export default function DictationStudio({ encounter, save }) {
   }
 
   const clock = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  const words = transcript.trim() ? transcript.trim().split(/\s+/).length : 0;
 
   return (
-    <div className="space-y-4">
-      <section className="rounded-2xl border border-[var(--line)] bg-white p-5">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-[14px] font-semibold text-[var(--ink)]">Ambient capture</h2>
-            <p className="mt-0.5 text-[12px] text-muted-foreground">
-              Speak the exam as you would to a colleague. The note fills itself.
-            </p>
-          </div>
-          <span className="num text-[12px] text-[#6b6559]">{clock}</span>
+    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span className="grid h-5 w-5 place-items-center rounded-md bg-[var(--green-soft)] text-[10px] font-semibold text-[var(--green)]">
+            1
+          </span>
+          <h2 className="text-[13.5px] font-semibold text-[var(--ink)]">Capture</h2>
         </div>
+        <span className="num text-[11px] text-[#6b6559]">{clock}</span>
+      </div>
 
-        <div className="mt-6 grid place-items-center">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 p-4">
+        <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
             onClick={recording ? stop : start}
             aria-label={recording ? "Stop recording" : "Start recording"}
-            className={`relative grid h-24 w-24 place-items-center rounded-full text-white transition-transform active:scale-95 ${
+            className={`relative grid h-[68px] w-[68px] shrink-0 place-items-center rounded-full text-white transition-transform active:scale-95 ${
               recording ? "bg-[var(--red)]" : "bg-[var(--green)]"
             }`}
           >
             {recording && <span className="absolute inset-0 animate-ping rounded-full bg-[#a8231b]/25" />}
-            {recording ? <Square className="h-7 w-7" strokeWidth={1.8} /> : <Mic className="h-8 w-8" strokeWidth={1.6} />}
+            {recording ? <Square className="h-6 w-6" strokeWidth={1.8} /> : <Mic className="h-6 w-6" strokeWidth={1.6} />}
           </button>
-          <p className="label-micro mt-4 text-muted-foreground">
-            {recording ? "Listening · tap to stop" : "Tap to dictate"}
-          </p>
-        </div>
-
-        <div className="mt-5 rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2">
-          <Waveform stream={stream} active={recording} />
+          <div className="min-w-0 flex-1">
+            <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)] px-2 py-1">
+              <Waveform stream={stream} active={recording} />
+            </div>
+            <p className="label-micro mt-1.5 text-muted-foreground">
+              {recording ? "Listening · tap to stop" : "Tap to dictate"}
+            </p>
+          </div>
         </div>
 
         {!supported && (
-          <p className="mt-3 flex items-start gap-2 rounded-xl bg-[var(--amber-soft)] px-3 py-2 text-[11.5px] leading-relaxed text-[var(--amber)]">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            No browser speech engine here. Type or paste below, or load a demo dictation — the structuring and
-            redaction steps are identical.
+          <p className="flex shrink-0 items-start gap-1.5 rounded-lg bg-[var(--amber-soft)] px-2.5 py-2 text-[11px] leading-relaxed text-[var(--amber)]">
+            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
+            No speech engine here — type below or load a demo.
           </p>
         )}
         {error && (
-          <p className="mt-3 flex items-start gap-2 rounded-xl bg-[var(--red-soft)] px-3 py-2 text-[11.5px] leading-relaxed text-[var(--red)]">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <p className="flex shrink-0 items-start gap-1.5 rounded-lg bg-[var(--red-soft)] px-2.5 py-2 text-[11px] leading-relaxed text-[var(--red)]">
+            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
             {error}
           </p>
         )}
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="flex shrink-0 flex-wrap gap-1.5">
           <button
             type="button"
             onClick={() => setTranscript(DEMO_DICTATION)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-[11.5px] font-medium text-[#5b564c] transition-colors hover:border-[var(--green)] hover:text-[var(--green)]"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2.5 py-1 text-[11px] font-medium text-[#5b564c] transition-colors hover:border-[var(--green)] hover:text-[var(--green)]"
           >
-            <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} /> Chest pain demo
+            <Sparkles className="h-3 w-3" strokeWidth={1.8} /> Chest pain demo
           </button>
           <button
             type="button"
             onClick={() => setTranscript(DEMO_DICTATION_ALT)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-[11.5px] font-medium text-[#5b564c] transition-colors hover:border-[var(--green)] hover:text-[var(--green)]"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2.5 py-1 text-[11px] font-medium text-[#5b564c] transition-colors hover:border-[var(--green)] hover:text-[var(--green)]"
           >
-            <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} /> Flank pain demo
+            <Sparkles className="h-3 w-3" strokeWidth={1.8} /> Flank pain demo
           </button>
         </div>
 
-        <p className="mt-3 border-t border-[var(--line)] pt-3 text-[10.5px] leading-relaxed text-muted-foreground">
-          Capture runs through one local transcription seam. This build uses the browser's recogniser, which some
-          browsers process off-device; a bundled on-device model drops into the same seam, and the structuring,
-          redaction and paperwork steps below are already fully local.
-        </p>
-      </section>
-
-      <section className="flex flex-col rounded-2xl border border-[var(--line)] bg-white p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-[14px] font-semibold text-[var(--ink)]">Transcript</h2>
-          <button
-            type="button"
-            onClick={() => setTranscript("")}
-            className="inline-flex items-center gap-1.5 text-[11.5px] text-muted-foreground transition-colors hover:text-[var(--red)]"
-          >
-            <Eraser className="h-3.5 w-3.5" /> Clear
-          </button>
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="flex shrink-0 items-center justify-between">
+            <span className="label-micro text-muted-foreground">Transcript</span>
+            <button
+              type="button"
+              onClick={() => setTranscript("")}
+              className="inline-flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-[var(--red)]"
+            >
+              <Eraser className="h-3 w-3" /> Clear
+            </button>
+          </div>
+          <textarea
+            value={transcript + (interim ? interim : "")}
+            onChange={(e) => {
+              setInterim("");
+              setTranscript(e.target.value);
+            }}
+            placeholder="Speak, or type the dictation here. The note is written from this."
+            className="mt-1.5 min-h-[150px] flex-1 resize-none rounded-xl bg-[var(--paper)] px-3 py-2.5 text-[12.5px] leading-relaxed text-[var(--ink)] outline-none placeholder:text-[#b7b1a3] focus:ring-1 focus:ring-[var(--green)] xl:min-h-0"
+          />
         </div>
-        <textarea
-          value={transcript + (interim ? interim : "")}
-          onChange={(e) => {
-            setInterim("");
-            setTranscript(e.target.value);
-          }}
-          placeholder="The transcript appears here as you speak. You can edit it before structuring."
-          className="mt-3 min-h-[200px] flex-1 resize-none rounded-xl bg-[var(--paper)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--ink)] outline-none placeholder:text-[#b7b1a3] focus:ring-1 focus:ring-[var(--green)]"
-        />
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="num text-[11px] text-muted-foreground">
-            {transcript.trim() ? `${transcript.trim().split(/\s+/).length} words` : "No dictation yet"}
+
+        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[var(--line)] pt-3">
+          <span className="num text-[10.5px] text-muted-foreground">
+            {words ? `${words} words` : "No dictation"}
           </span>
           <button
             type="button"
-            onClick={structure}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--green)] px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#0b5b4c]"
+            onClick={() => structure()}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--green)] px-3.5 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#0b5b4c]"
           >
-            <Wand2 className="h-4 w-4" strokeWidth={1.9} /> Generate SOAP note
+            <Wand2 className="h-3.5 w-3.5" strokeWidth={1.9} /> Generate SOAP note
           </button>
         </div>
-      </section>
-    </div>
+        <p className="shrink-0 text-[10px] leading-relaxed text-muted-foreground">
+          Structuring, suggestion ranking and redaction all run on this device.
+        </p>
+      </div>
+    </section>
   );
 }

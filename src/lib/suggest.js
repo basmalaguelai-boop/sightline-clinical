@@ -78,6 +78,10 @@ const RULES = [
       { w: 2, ev: (c) => tachypnoeic(c) && `Respiratory rate ${c.vitals.rr} /min` },
       { w: 3, ev: (c) => c.vitals.sbp > 0 && c.vitals.sbp < 100 && `Systolic pressure ${c.vitals.sbp} mmHg` },
       { w: 2, ev: (c) => c.labs.crp?.flag === "high" && `CRP ${c.labs.crp.value} ${c.labs.crp.unit}` },
+      {
+        w: 3,
+        ev: (c) => c.labs.lactate?.value >= 2 && `Lactate ${c.labs.lactate.value} mmol/L — raised`,
+      },
       { w: 2, ev: (c) => has(c.text, /sepsis|septic|rigors/) && "Sepsis already considered in the note" },
     ],
   },
