@@ -157,8 +157,8 @@ export default function StripStudio({ encounter, save, onReadingAdded }) {
     <section className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--line)] border-t-[3px] border-t-[var(--blue)] bg-white shadow-[0_1px_2px_rgba(20,24,27,0.04)]">
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="grid h-[22px] w-[22px] place-items-center rounded-[7px] bg-[var(--blue)] text-[10.5px] font-semibold text-white">
-            3
+          <span className="grid h-[22px] w-[22px] place-items-center rounded-[7px] bg-[var(--blue)] text-white">
+            <ScanLine className="h-3 w-3" strokeWidth={2} />
           </span>
           <h2 className="text-[13.5px] font-semibold tracking-tight text-[var(--ink)]">Read a scan</h2>
         </div>
