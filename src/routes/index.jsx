@@ -109,16 +109,17 @@ function BedsideBoard() {
   return (
     <AppShell>
       <div className="mx-auto max-w-[1120px]">
-        <header className="flex flex-wrap items-end justify-between gap-5">
-          <div>
+        <header className="relative flex flex-wrap items-end justify-between gap-5 overflow-hidden rounded-[26px] border border-[var(--line)] bg-white px-6 py-6 shadow-[0_1px_2px_rgba(20,24,27,0.04)] sm:px-8 sm:py-7">
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[4px] bg-[var(--green)]" />
+          <div className="min-w-0">
             <div className="label-micro flex items-center gap-2 text-[var(--green)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--green)] blink" />
               Emergency department · on device
             </div>
-            <h1 className="serif mt-3 text-[34px] leading-[1.05] text-[var(--ink)] sm:text-[42px]">
+            <h1 className="serif mt-2.5 text-[32px] leading-[1.02] text-[var(--ink)] sm:text-[40px]">
               Bedside board
             </h1>
-            <p className="mt-2 max-w-[52ch] text-[13.5px] leading-relaxed text-[#6b6559]">
+            <p className="mt-2 max-w-[54ch] text-[13px] leading-relaxed text-[#6b6559]">
               Everything you say, scan and sign stays on this machine. Demo patients are seeded locally so the whole
               flow can be walked end to end.
             </p>
@@ -130,13 +131,16 @@ function BedsideBoard() {
           <StatStrip stats={stats} />
         </div>
 
-        <section className="mt-6 overflow-hidden rounded-[26px] border border-[var(--line)] bg-white">
+        <section className="mt-6 overflow-hidden rounded-[26px] border border-[var(--line)] bg-white shadow-[0_1px_2px_rgba(20,24,27,0.04)]">
           <div className="flex flex-wrap items-end justify-between gap-4 px-5 pb-4 pt-5 sm:px-6">
             <div>
-              <h2 className="serif text-[22px] leading-tight text-[var(--ink)]">Bay list</h2>
-              <p className="label-micro mt-1 text-muted-foreground">
-                {counts.all} patients · {counts.awaiting} awaiting note
-              </p>
+              <div className="flex items-baseline gap-2">
+                <h2 className="serif text-[24px] leading-tight text-[var(--ink)]">Bay list</h2>
+                <span className="num rounded-full bg-[var(--green-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--green)]">
+                  {counts.all}
+                </span>
+              </div>
+              <p className="label-micro mt-1 text-muted-foreground">{counts.awaiting} awaiting note</p>
             </div>
             <div className="flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper)] p-1">
               {SORTS.map((item) => (
@@ -213,7 +217,7 @@ function BedsideBoard() {
               key={tool.title}
               to={tool.to}
               params={tool.needsEncounter ? { encounterId: demoId } : undefined}
-              className="rise group rounded-2xl border border-[var(--line)] bg-white p-5 transition-colors hover:border-[#cfc8b8]"
+              className="rise group rounded-2xl border border-[var(--line)] bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#cfc8b8] hover:shadow-[0_14px_30px_-26px_rgba(20,24,27,0.85)]"
               style={{
                 animationDelay: `${120 + i * 60}ms`,
                 borderTopWidth: 3,
@@ -235,9 +239,11 @@ function BedsideBoard() {
           ))}
         </section>
 
-        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--green)]" strokeWidth={1.8} />
-          <p className="text-[12.5px] leading-relaxed text-[#6b6559]">
+        <div className="mt-6 flex items-start gap-3 rounded-2xl bg-[var(--green-soft)] p-4">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white/70 text-[var(--green)]">
+            <Lock className="h-4 w-4" strokeWidth={1.9} />
+          </span>
+          <p className="text-[12.5px] leading-relaxed text-[#2f4a43]">
             No patient record is written to a server. Transcripts, strip images and generated letters live in this
             browser's local storage and disappear when the data is cleared from the privacy shield.
           </p>
